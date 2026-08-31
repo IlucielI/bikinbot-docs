@@ -3,87 +3,147 @@ title: Quick Start — Bot AI Siap dalam 5 Menit
 description: Panduan langkah demi langkah untuk membuat AI Agent Telegram pertamamu di BikinBot.ai
 ---
 
-import { Callout, Steps } from 'nextra/components'
+export const steps = [
+  {
+    title: 'Daftar & Login',
+    body: (
+      <>
+        Buka <a href="https://bikinbot.ai">bikinbot.ai</a> dan daftar dengan email. Kamu juga bisa login via Google.
+      </>
+    ),
+  },
+  {
+    title: 'Buat Bot Telegram di @BotFather',
+    body: (
+      <ol className="bb-step-list">
+        <li>Buka Telegram, cari <strong>@BotFather</strong></li>
+        <li>Kirim <code>/newbot</code></li>
+        <li>Beri nama bot (contoh: AsistenKu)</li>
+        <li>Beri username bot — wajib diakhiri <code>bot</code> (contoh: asistenkubot)</li>
+        <li>BotFather akan kirim token seperti: <code>1234567890:ABCDefgh...</code></li>
+        <li>Simpan token ini, kamu akan butuhkan di langkah berikutnya</li>
+      </ol>
+    ),
+  },
+  {
+    title: 'Buat AI Agent di BikinBot',
+    body: (
+      <ol className="bb-step-list">
+        <li>Login ke <a href="https://bikinbot.ai">bikinbot.ai</a></li>
+        <li>Klik tombol &ldquo;Buat Bot&rdquo;</li>
+        <li>Tempel token dari BotFather</li>
+        <li>Isi nama bot dan persona (bisa diubah nanti)</li>
+        <li>Klik &ldquo;Buat Bot&rdquo;</li>
+        <li>Tunggu 1–2 menit saat proses setup berjalan</li>
+      </ol>
+    ),
+  },
+  {
+    title: 'Top-up Kredit AI',
+    body: (
+      <>
+        Kredit AI digunakan untuk setiap percakapan dengan model AI.
+        <ol className="bb-step-list">
+          <li>Buka menu Billing</li>
+          <li>Klik &ldquo;Top Up&rdquo;</li>
+          <li>Pilih nominal (minimum Rp 10.000)</li>
+          <li>Bayar via QRIS atau Virtual Account</li>
+          <li>Kredit masuk dalam 1–2 menit</li>
+        </ol>
+        Estimasi biaya: Kredit Rp 50.000 cukup untuk ~500–2000 pesan tergantung model yang dipilih.
+      </>
+    ),
+  },
+  {
+    title: 'Chat dengan Bot!',
+    body: (
+      <>
+        Buka bot kamu di Telegram dan kirim pesan pertama.
+        <div className="bb-code-pill">/start</div>
+        <span className="bb-step-tail">Bot akan membalas dengan pesan welcome. AI Agent kamu sudah aktif.</span>
+      </>
+    ),
+  },
+]
 
-# Quick Start
+export const abilities = [
+  ['Tanya jawab', '"Jelaskan apa itu inflasi"'],
+  ['Analisis dokumen', 'Kirim file PDF → "Ringkaskan dokumen ini"'],
+  ['Analisis gambar', 'Kirim foto → "Apa yang ada di gambar ini?"'],
+  ['Coding', '"Buatkan fungsi Python untuk sorting"'],
+  ['Web search', '"Cari harga saham BBCA hari ini"'],
+  ['Terjemahan', '"Terjemahkan ke Inggris: ..."'],
+]
 
-Buat AI Agent Telegram kamu dalam **5 menit**. Tidak perlu coding, tidak perlu server sendiri — semuanya sudah diurus BikinBot.
+<div className="bb-page-hero">
+  <div className="bb-home-card">
+    <div className="bb-crumbs">
+      <span>Dokumentasi</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+      <span>Quick Start</span>
+    </div>
 
-<Callout type="info">
-  **Yang kamu butuhkan:** Akun Telegram dan subscription plan BikinBot. Plan Basic mulai **Rp 500.000/bln** dan sudah include **Rp 100.000 credit AI/bln**. Jika credit habis, bisa top-up tambahan kapan saja.
-</Callout>
+    <h1 className="bb-home-title bb-title-tight">Quick Start</h1>
+    <div className="bb-page-lead">Buat AI Agent Telegram kamu dalam 5 menit. Tidak perlu coding, tidak perlu server sendiri — semuanya sudah diurus BikinBot.</div>
 
-## Langkah-langkah
+    <div className="bb-alert-info">
+      <svg className="bb-alert-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg>
+      <div className="bb-alert-copy">Yang kamu butuhkan: Akun Telegram dan subscription plan BikinBot. Plan Basic mulai Rp 500.000/bln dan sudah include Rp 100.000 credit AI/bln. Jika credit habis, bisa top-up tambahan kapan saja.</div>
+    </div>
 
-<Steps>
+    <div className="bb-divider" />
 
-### Daftar & Login
+    <h2 className="bb-section-title">Langkah-langkah</h2>
 
-Buka [bikinbot.ai](https://bikinbot.ai) dan daftar dengan email. Kamu juga bisa login via Google.
+    <ol className="bb-steps">
+      {steps.map((step, index) => (
+        <li className="bb-step" key={step.title}>
+          <div className="bb-step-rail">
+            <span className="bb-step-dot">{index + 1}</span>
+            <span className="bb-step-line" />
+          </div>
+          <div className="bb-step-body">
+            <p className="bb-step-title">{step.title}</p>
+            <div className="bb-step-copy">{step.body}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
 
-### Buat Bot Telegram di @BotFather
+    <div className="bb-divider" />
 
-1. Buka Telegram, cari **@BotFather**
-2. Kirim `/newbot`
-3. Beri nama bot (contoh: `AsistenKu`)
-4. Beri username bot — wajib diakhiri `bot` (contoh: `asistenkubot`)
-5. BotFather akan kirim **token** seperti: `1234567890:ABCDefgh...`
-6. Simpan token ini, kamu akan butuhkan di langkah berikutnya
+    <h2 className="bb-section-title">Apa yang bisa dilakukan bot kamu?</h2>
+    <div className="bb-page-lead bb-lead-tight">Setelah setup, bot kamu langsung bisa:</div>
 
-### Buat AI Agent di BikinBot
+    <div className="bb-table">
+      <div className="bb-table-row bb-table-header">
+        <div className="bb-table-head">KEMAMPUAN</div>
+        <div className="bb-table-divider" />
+        <div className="bb-table-head">CONTOH</div>
+      </div>
+      {abilities.map(([ability, example]) => (
+        <div className="bb-table-row" key={ability}>
+          <div className="bb-table-cell">{ability}</div>
+          <div className="bb-table-divider" />
+          <div className="bb-table-cell bb-table-cell-strong">{example}</div>
+        </div>
+      ))}
+    </div>
 
-1. Login ke [bikinbot.ai](https://bikinbot.ai)
-2. Klik tombol **"Buat Bot"**
-3. Tempel token dari BotFather
-4. Isi nama bot dan persona (bisa diubah nanti)
-5. Klik **"Buat Bot"**
-6. Tunggu 1–2 menit saat proses setup berjalan
+    <div className="bb-divider" />
 
-### Top-up Kredit AI
+    <h2 className="bb-section-title">Langkah selanjutnya</h2>
+    <div className="bb-page-lead bb-lead-tight">Setelah bot aktif, kamu bisa:</div>
+    <ul className="bb-next-list">
+      <li><a href="/docs/bot/persona">Kustomisasi persona bot</a> — ubah karakter dan kepribadian</li>
+      <li><a href="/docs/bot/model">Pilih model AI</a> — 36+ model dari GPT-5 hingga yang gratis</li>
+      <li><a href="/docs/fitur/cron">Set jadwal otomatis</a> — reminder harian, laporan, dll</li>
+      <li><a href="/docs/fitur/knowledge">Knowledge Base</a> — bagikan konteks bisnis ke bot via chat</li>
+    </ul>
 
-Kredit AI digunakan untuk setiap percakapan dengan model AI.
-
-1. Buka menu **Billing**
-2. Klik **"Top Up"**
-3. Pilih nominal (minimum Rp 10.000)
-4. Bayar via QRIS atau Virtual Account
-5. Kredit masuk dalam 1–2 menit
-
-> **Estimasi biaya:** Kredit Rp 50.000 cukup untuk ~500–2000 pesan tergantung model yang dipilih.
-
-### Chat dengan Bot!
-
-Buka bot kamu di Telegram dan kirim pesan pertama.
-
-```
-/start
-```
-
-Bot akan membalas dengan pesan welcome. AI Agent kamu sudah aktif.
-
-</Steps>
-
-## Apa yang bisa dilakukan bot kamu?
-
-Setelah setup, bot kamu langsung bisa:
-| Kemampuan | Contoh |
-|-----------|--------|
-| **Tanya jawab** | "Jelaskan apa itu inflasi" |
-| **Analisis dokumen** | Kirim file PDF → "Ringkaskan dokumen ini" |
-| **Analisis gambar** | Kirim foto → "Apa yang ada di gambar ini?" |
-| **Coding** | "Buatkan fungsi Python untuk sorting" |
-| **Web search** | "Cari harga saham BBCA hari ini" |
-| **Terjemahan** | "Terjemahkan ke Inggris: ..." |
-
-## Langkah selanjutnya
-
-Setelah bot aktif, kamu bisa:
-
-- [Kustomisasi persona bot](/docs/bot/persona) — ubah karakter dan kepribadian
-- [Pilih model AI](/docs/bot/model) — 36+ model dari GPT-5 hingga yang gratis
-- [Set jadwal otomatis](/docs/fitur/cron) — reminder harian, laporan, dll
-- [Knowledge Base](/docs/fitur/knowledge) — bagikan konteks bisnis ke bot via chat
-
-<Callout type="warning">
- **Bot tidak merespon?** Pastikan kredit kamu tidak habis. Cek di menu **Billing**. Kalau kredit cukup, coba ketik `/status` di bot untuk melihat kondisinya.
-</Callout>
+    <div className="bb-alert-warning">
+      <svg className="bb-alert-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg>
+      <div className="bb-alert-copy bb-alert-copy-ink"><strong>Bot tidak merespon?</strong> Pastikan kredit kamu tidak habis. Cek di menu <strong>Billing</strong>. Kalau kredit cukup, coba ketik <strong>/status</strong> di bot untuk melihat kondisinya.</div>
+    </div>
+  </div>
+</div>
